@@ -1,0 +1,24 @@
+{
+  "development_n": 821,
+  "nyu_n": 175,
+  "nyu_TD": 100,
+  "nyu_ASD": 75,
+  "outer_validation": "5-fold StratifiedGroupKFold grouped by acquisition site; each non-NYU subject is held out once.",
+  "inner_selection": "Grouped site CV selects feature count, SVM C, and decision threshold using only each outer-training fold.",
+  "features": "CC200 functional connectivity edges, tanh transformed; StandardScaler and SelectKBest are refit within each fold.",
+  "selection_goal": "Maximize pooled inner out-of-fold accuracy; use balanced accuracy and AUC as tie-breakers/diagnostics.",
+  "nyu_rule": "All choices are frozen using non-NYU data, then NYU is evaluated once. NYU has been included in earlier project analyses, so it is not a first-look test across the project history.",
+  "candidate_models": [
+    "Linear SVM",
+    "RBF SVM"
+  ],
+  "feature_counts": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "hyperparameters": "Linear SVM C=[0.0001,0.001,0.01,0.1,1]; RBF SVM C=[0.001,0.01,0.1,1,10]."
+}

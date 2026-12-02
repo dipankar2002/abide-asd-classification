@@ -1,0 +1,15 @@
+{
+  "cohort": {
+    "total": 989,
+    "development_non_nyu": 814,
+    "nyu_test": 175
+  },
+  "outer_validation": "5-fold StratifiedGroupKFold by site; all preprocessing fit within each fold",
+  "base_models": {
+    "fMRI": "StandardScaler + SelectKBest(f_classif, 4000) + RBF-SVM(C=1)",
+    "T1": "StandardScaler + SelectKBest(f_classif, 400) + RBF-SVM(C=1)"
+  },
+  "fusion": "weighted average of modality decision scores divided by each modality's OOF score SD; threshold zero",
+  "weight_selection": "development OOF balanced accuracy across fMRI weight grid 0.0 to 1.0",
+  "caveat": "The same pooled OOF scores are used to choose and report the blend weight, so development metrics are optimistic. NYU is used only for final scoring in this run, but has appeared in prior project analyses."
+}

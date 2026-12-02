@@ -1,0 +1,2 @@
+model,cv_training_accuracy_mean,cv_validation_accuracy_mean,cv_validation_accuracy_sd,cv_validation_balanced_accuracy_mean,cv_validation_auc_mean,nyu_test_accuracy,nyu_test_balanced_accuracy,nyu_test_auc,selected_config,threshold
+Site-weighted Linear SVM,0.8331002693461999,0.6476372613872614,0.04975797831269741,0.6560676278707482,0.7129308502276567,0.6857142857142857,0.6933333333333334,0.7729333333333334,"{'k': 2000, 'C': 0.0001, 'site_balance': 0.0}",0.005274954086624514

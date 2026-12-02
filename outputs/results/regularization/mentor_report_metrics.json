@@ -1,0 +1,45 @@
+{
+  "model": "RFE-RBF-SVM fMRI (stronger-regularization search)",
+  "development_subjects": 814,
+  "nyu_test_subjects": 175,
+  "cv_fold_training_accuracy_percent": [
+    52.78,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "cv_fold_validation_accuracy_percent": [
+    45.78,
+    61.07,
+    64.0,
+    58.78,
+    66.48
+  ],
+  "cv_mean_validation_accuracy_percent": 59.22,
+  "cv_validation_sd_percentage_points": 8.06,
+  "nyu_test_accuracy_percent": 76.57,
+  "nyu_test_balanced_accuracy_percent": 75.83,
+  "nyu_test_auc": 0.8148,
+  "nyu_confusion_matrix_rows_true_TD_ASD_cols_pred_TD_ASD": [
+    [
+      81,
+      19
+    ],
+    [
+      22,
+      53
+    ]
+  ],
+  "TD_precision_percent": 78.64,
+  "TD_recall_specificity_percent": 81.0,
+  "TD_f1_percent": 79.8,
+  "ASD_precision_percent": 73.61,
+  "ASD_recall_sensitivity_percent": 70.67,
+  "ASD_f1_percent": 72.11,
+  "note": "100% is the final refit in-sample training score. 90.56% is the separate average of training scores across the five outer CV folds. The CV validation mean is 59.22% \u00b1 8.06 percentage points. NYU was held out from this regularization run but appeared in earlier project experiments.",
+  "final_refit_training_accuracy_percent": 100.0,
+  "final_refit_training_n": 814,
+  "final_refit_training_evaluation": "resubstitution/in-sample: evaluated on the same participants used to fit scaling, feature selection and SVM",
+  "cv_mean_fold_training_accuracy_percent": 90.56
+}

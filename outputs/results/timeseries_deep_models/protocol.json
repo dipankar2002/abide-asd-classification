@@ -1,0 +1,13 @@
+{
+  "cohort": "Matched ABIDE I CC200 fMRI/T1 cohort",
+  "n_total": 989,
+  "n_development": 814,
+  "n_nyu_test": 175,
+  "development_sites": 19,
+  "cv": "Five-fold StratifiedGroupKFold; acquisition site groups kept intact.",
+  "models": "Small temporal 1D-CNN and graph-convolutional GRU trained separately; same time-series input and split.",
+  "input": "CPAC filtered no-global CC200 ROI time series, standardized per ROI within subject and linearly resampled to 100 points.",
+  "graph": "GC-GRU adjacency is the symmetrized top-10 mean absolute ROI correlation graph calculated using only each fold's training participants; final graph fit on all 814 development participants.",
+  "training": "Fixed 12 epochs, AdamW learning rate 0.0008, weight decay 0.02, dropout 0.45; settings fixed before NYU evaluation.",
+  "interpretation": "NYU is held out in this run, though used in earlier project experiments. Deep model results are exploratory and should be reported with site-grouped validation."
+}

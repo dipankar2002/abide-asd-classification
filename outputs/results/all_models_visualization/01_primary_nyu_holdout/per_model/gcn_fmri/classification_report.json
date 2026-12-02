@@ -1,0 +1,26 @@
+[
+  {
+    "n_test":175,
+    "accuracy":0.6,
+    "balanced_accuracy":0.63,
+    "auc":0.7469333333,
+    "td_precision":0.7777777778,
+    "td_recall":0.42,
+    "td_f1":0.5454545455,
+    "asd_precision":0.520661157,
+    "asd_recall_sensitivity":0.84,
+    "asd_f1":0.6428571429,
+    "specificity":0.42,
+    "td_support":100,
+    "asd_support":75,
+    "tn":42,
+    "fp":58,
+    "fn":12,
+    "tp":63,
+    "model":"gcn_fmri",
+    "cv_training_accuracy_mean":0.9731330002,
+    "cv_validation_accuracy_mean":0.6402465415,
+    "cv_validation_accuracy_sd":0.0521918791,
+    "test_source":"saved individual NYU predictions"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "n_test":175,
+    "accuracy":0.6857142857,
+    "balanced_accuracy":0.6933333333,
+    "auc":0.7729333333,
+    "td_precision":0.7710843373,
+    "td_recall":0.64,
+    "td_f1":0.6994535519,
+    "asd_precision":0.6086956522,
+    "asd_recall_sensitivity":0.7466666667,
+    "asd_f1":0.6706586826,
+    "specificity":0.64,
+    "td_support":100,
+    "asd_support":75,
+    "tn":64,
+    "fp":36,
+    "fn":19,
+    "tp":56,
+    "model":"Site-weighted Linear SVM",
+    "cv_training_accuracy_mean":null,
+    "cv_validation_accuracy_mean":null,
+    "cv_validation_accuracy_sd":null,
+    "test_source":"saved individual NYU predictions"
+  }
+]

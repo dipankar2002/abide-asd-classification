@@ -1,0 +1,132 @@
+{
+  "development_n": 821,
+  "nyu_n": 175,
+  "nyu_TD": 100,
+  "nyu_ASD": 75,
+  "cv": "Nested five-fold outer validation grouped by site; inner site-grouped folds select feature count, regularization, site weight, and threshold.",
+  "site_weighting": "Optional inverse site-size weights, normalized to mean 1; no site weight uses ordinary participant weighting.",
+  "nyu": "NYU excluded from all selection and fitting; scored after settings freeze. NYU has appeared in earlier project analyses.",
+  "features": "CC200 connectivity; StandardScaler and SelectKBest refit within folds.",
+  "grid": [
+    {
+      "k": 100,
+      "C": 1e-05,
+      "site_balance": 0.0
+    },
+    {
+      "k": 100,
+      "C": 1e-05,
+      "site_balance": 1.0
+    },
+    {
+      "k": 100,
+      "C": 0.0001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 100,
+      "C": 0.0001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 100,
+      "C": 0.001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 100,
+      "C": 0.001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 100,
+      "C": 0.01,
+      "site_balance": 0.0
+    },
+    {
+      "k": 100,
+      "C": 0.01,
+      "site_balance": 1.0
+    },
+    {
+      "k": 500,
+      "C": 1e-05,
+      "site_balance": 0.0
+    },
+    {
+      "k": 500,
+      "C": 1e-05,
+      "site_balance": 1.0
+    },
+    {
+      "k": 500,
+      "C": 0.0001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 500,
+      "C": 0.0001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 500,
+      "C": 0.001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 500,
+      "C": 0.001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 500,
+      "C": 0.01,
+      "site_balance": 0.0
+    },
+    {
+      "k": 500,
+      "C": 0.01,
+      "site_balance": 1.0
+    },
+    {
+      "k": 2000,
+      "C": 1e-05,
+      "site_balance": 0.0
+    },
+    {
+      "k": 2000,
+      "C": 1e-05,
+      "site_balance": 1.0
+    },
+    {
+      "k": 2000,
+      "C": 0.0001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 2000,
+      "C": 0.0001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 2000,
+      "C": 0.001,
+      "site_balance": 0.0
+    },
+    {
+      "k": 2000,
+      "C": 0.001,
+      "site_balance": 1.0
+    },
+    {
+      "k": 2000,
+      "C": 0.01,
+      "site_balance": 0.0
+    },
+    {
+      "k": 2000,
+      "C": 0.01,
+      "site_balance": 1.0
+    }
+  ]
+}

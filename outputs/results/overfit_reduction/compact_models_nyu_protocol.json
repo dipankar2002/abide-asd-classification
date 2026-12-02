@@ -1,0 +1,23 @@
+{
+  "development_n": 814,
+  "nyu_test_n": 175,
+  "nyu_TD": 100,
+  "nyu_ASD": 75,
+  "selection": "RBF parameters selected by five-fold site-grouped CV on non-NYU participants; GCN config selected by three-fold site-grouped CV on non-NYU participants.",
+  "nyu": "NYU excluded from parameter selection and used only for this final scoring. NYU has appeared in earlier project analyses.",
+  "linear_svm": "Excluded from this test as requested.",
+  "selected_svm": {
+    "k": 1000,
+    "C": 0.1,
+    "inner_mean_auc": 0.6513310355351465
+  },
+  "selected_gcn": {
+    "kf": 1000,
+    "kt": 200,
+    "hidden": 8,
+    "dropout": 0.8,
+    "weight_decay": 0.2,
+    "epochs": 8
+  },
+  "gcn_inner_mean_auc": 0.672193992658758
+}

@@ -1,0 +1,4 @@
+evaluation,accuracy_percent
+Final fit training (resubstitution),100.0
+5-fold site validation (mean),59.223602908906535
+NYU held-out test,76.57142857142857

@@ -1,0 +1,13 @@
+{
+  "hybrid": "late score fusion of Linear SVM and RBF SVM",
+  "development_oof_n": 814,
+  "nyu_test_n": 175,
+  "development_ids": "814 matched non-NYU participants; source base models were fitted on 821 non-NYU participants",
+  "component_source": "outputs/results/site_generalization",
+  "margin": "(decision score - development-selected component threshold) / pooled development OOF score standard deviation",
+  "selected_rbf_weight": 0.0,
+  "selected_linear_weight": 1.0,
+  "selection": "small blend-weight grid selected on pooled development OOF balanced accuracy; this makes the reported development OOF blend performance exploratory and optimistic",
+  "test_rule": "NYU labels were not used to select blend weights or component thresholds in this run; NYU has been used in previous project analyses, so it is not globally untouched",
+  "limitation": "This reuses previously fitted base prediction files, not newly retrained models; it is a score-fusion experiment, not a new end-to-end checkpoint."
+}

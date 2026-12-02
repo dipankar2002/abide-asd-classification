@@ -1,0 +1,17 @@
+{
+  "development_n": 814,
+  "nyu_test_n": 175,
+  "nyu_TD": 100,
+  "nyu_ASD": 75,
+  "cv": "Nested 5-fold StratifiedGroupKFold outer validation; 3-fold site-grouped GridSearchCV inside each outer training fold. All non-NYU participants are used across CV; NYU is excluded from all selection/fitting.",
+  "selection_metric": "Inner-fold ROC-AUC; outer validation and NYU use score cutoff 0 for accuracy reporting.",
+  "tuned_models": [
+    "Tuned RBF-SVM",
+    "Tuned linear SVM",
+    "Tuned logistic regression",
+    "Tuned Extra Trees",
+    "Tuned Random Forest",
+    "Tuned PCA-RBF-SVM"
+  ],
+  "caveat": "The NYU site has appeared in earlier project analyses, so these are not first-look external test results across project history. Reference models were evaluated previously on the same cohort."
+}

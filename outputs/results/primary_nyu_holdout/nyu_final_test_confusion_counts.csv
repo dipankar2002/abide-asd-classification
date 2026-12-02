@@ -1,0 +1,8 @@
+model,tn,fp,fn,tp
+svm_fmri,81,19,22,53
+svm_t1,62,38,33,42
+svm_fusion,77,23,20,55
+gcn_fmri,42,58,12,63
+gcn_t1,42,58,26,49
+gcn_fusion,80,20,29,46
+stgcn_fmri,0,100,0,75

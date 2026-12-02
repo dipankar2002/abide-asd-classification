@@ -1,0 +1,4 @@
+model,train_accuracy_pct,validation_accuracy_pct,train_validation_gap_pp,nyu_test_accuracy_pct,source
+fMRI RBF-SVM (stronger regularization),90.56,59.22,31.33,76.57,../regularization/model_summary.csv
+Tuned linear SVM,93.28,66.66,26.62,68.57,../model_tuning/tuned_model_summary.csv
+Population GCN fMRI+T1 (stronger regularization),87.58,64.07,23.51,69.71,../regularization/model_summary.csv

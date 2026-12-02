@@ -1,0 +1,26 @@
+[
+  {
+    "n_test":175,
+    "accuracy":0.52,
+    "balanced_accuracy":0.5366666667,
+    "auc":0.6132,
+    "td_precision":0.6176470588,
+    "td_recall":0.42,
+    "td_f1":0.5,
+    "asd_precision":0.4579439252,
+    "asd_recall_sensitivity":0.6533333333,
+    "asd_f1":0.5384615385,
+    "specificity":0.42,
+    "td_support":100,
+    "asd_support":75,
+    "tn":42,
+    "fp":58,
+    "fn":26,
+    "tp":49,
+    "model":"gcn_t1",
+    "cv_training_accuracy_mean":0.822449715,
+    "cv_validation_accuracy_mean":0.5697479287,
+    "cv_validation_accuracy_sd":0.040660196,
+    "test_source":"saved individual NYU predictions"
+  }
+]

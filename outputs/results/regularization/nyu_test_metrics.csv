@@ -1,0 +1,4 @@
+model,selected_C,accuracy,balanced_accuracy,auc,sensitivity,specificity,tn,fp,fn,tp,selected_config
+RFE-RBF-SVM fMRI,1.0,0.7657142857142857,0.7583333333333333,0.8148,0.7066666666666667,0.81,81,19,22,53,
+RFE-RBF-SVM fMRI+T1,1.0,0.7542857142857143,0.7516666666666667,0.8262666666666666,0.7333333333333333,0.77,77,23,20,55,
+Regularized Population GCN fusion,,0.6971428571428572,0.7016666666666667,0.7784000000000001,0.7333333333333333,0.67,67,33,20,55,"{""kf"": 4000, ""kt"": 800, ""hidden"": 32, ""dropout"": 0.65, ""weight_decay"": 0.05, ""epochs"": 8}"

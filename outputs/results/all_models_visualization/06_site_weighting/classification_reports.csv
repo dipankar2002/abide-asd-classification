@@ -1,0 +1,2 @@
+n_test,accuracy,balanced_accuracy,auc,td_precision,td_recall,td_f1,asd_precision,asd_recall_sensitivity,asd_f1,specificity,td_support,asd_support,tn,fp,fn,tp,experiment_group,model,cv_training_accuracy_mean,cv_validation_accuracy_mean,cv_validation_accuracy_sd,test_auc,roc_curve_available
+175,0.6857142857142857,0.6933333333333334,0.7729333333333334,0.7710843373493976,0.64,0.6994535519125683,0.6086956521739131,0.7466666666666667,0.6706586826347305,0.64,100,75,64,36,19,56,06_site_weighting,Site-weighted Linear SVM,,,,0.7729333333333334,True

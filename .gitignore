@@ -1,0 +1,29 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# ABIDE participant-level and source files
+/data/phenotypic.csv
+/data/sample_timeseries/*.1D
+/data/timeseries/
+/data/timeseries_cc200_989/
+/data/pcp_download/
+*.nii
+*.nii.gz
+
+# Derived participant-level matrices and subject lists
+/outputs/data/**/*.npz
+/outputs/data/**/*.npy
+/outputs/data/**/*.csv
+/outputs/data/**/*.json
+
+# Model binaries trained on ABIDE
+/models/*.joblib
+/models/*.pt
+
+# Per-participant prediction outputs
+/outputs/results/**/*predictions*.csv
+/outputs/results/**/*prediction*.csv

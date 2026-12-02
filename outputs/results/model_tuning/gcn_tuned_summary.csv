@@ -1,0 +1,3 @@
+model,cv_training_accuracy_mean,cv_validation_accuracy_mean,cv_validation_accuracy_sd,cv_validation_auc_mean,nyu_test_accuracy,nyu_test_balanced_accuracy,nyu_test_auc,best_final_config
+Tuned Population GCN fmri,0.9877096328883093,0.6427519879258377,0.04044503468064605,0.7092969510341799,0.7257142857142858,0.7133333333333334,0.7748,"{""hidden"": 64, ""dropout"": 0.5, ""weight_decay"": 0.005, ""epochs"": 20}"
+Tuned Population GCN fusion,0.9993910577243911,0.643536714105971,0.034979348294987646,0.7192283363489798,0.7485714285714286,0.74,0.8070666666666667,"{""hidden"": 32, ""dropout"": 0.5, ""weight_decay"": 0.005, ""epochs"": 20}"

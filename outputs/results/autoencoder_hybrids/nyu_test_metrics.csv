@@ -1,0 +1,3 @@
+model,n_train,n_test,training_accuracy,nyu_test_accuracy,nyu_test_balanced_accuracy,nyu_test_auc,nyu_sensitivity,nyu_specificity,tn,fp,fn,tp
+Autoencoder latent + RBF-SVM,814,175,0.8071253071253072,0.5828571428571429,0.5933333333333333,0.6298666666666667,0.6666666666666666,0.52,52,48,25,50
+Autoencoder latent + Population GCN,814,175,0.5872235872235873,0.5657142857142857,0.5616666666666666,0.5733333333333333,0.5333333333333333,0.59,59,41,35,40

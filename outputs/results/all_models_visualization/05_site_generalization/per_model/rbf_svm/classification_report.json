@@ -1,0 +1,26 @@
+[
+  {
+    "n_test":175,
+    "accuracy":0.7314285714,
+    "balanced_accuracy":0.73,
+    "auc":0.8096,
+    "td_precision":0.7789473684,
+    "td_recall":0.74,
+    "td_f1":0.758974359,
+    "asd_precision":0.675,
+    "asd_recall_sensitivity":0.72,
+    "asd_f1":0.6967741935,
+    "specificity":0.74,
+    "td_support":100,
+    "asd_support":75,
+    "tn":74,
+    "fp":26,
+    "fn":21,
+    "tp":54,
+    "model":"RBF SVM",
+    "cv_training_accuracy_mean":0.9764448261,
+    "cv_validation_accuracy_mean":0.6184526535,
+    "cv_validation_accuracy_sd":0.0301833039,
+    "test_source":"saved individual NYU predictions"
+  }
+]

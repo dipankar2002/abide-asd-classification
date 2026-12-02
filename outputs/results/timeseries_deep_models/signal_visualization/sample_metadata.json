@@ -1,0 +1,14 @@
+{
+  "source_file": "data/sample_timeseries/NYU_0050952_rois_cc200.1D",
+  "participant_id": 50952,
+  "site": "NYU",
+  "time_points": 176,
+  "roi_count": 200,
+  "plot_transform": "z-score each ROI across time for visualization only",
+  "three_roi_indices_1_based": [
+    1,
+    100,
+    200
+  ],
+  "axis_note": "time is shown as acquired volume index; seconds are not shown because the plot does not include TR metadata"
+}

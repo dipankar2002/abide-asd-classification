@@ -1,0 +1,4 @@
+# Python 3.12 environment for the saved upload-demo model
+numpy==2.5.2
+scikit-learn==1.9.1
+joblib==1.6.0

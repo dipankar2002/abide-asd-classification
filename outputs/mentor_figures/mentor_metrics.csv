@@ -1,0 +1,17 @@
+model,split,n,accuracy,balanced_accuracy,auc,sensitivity,specificity,cohort_note,prediction_path
+SVM fMRI,site-stratified 5-fold,989,0.6501516683518705,0.6484928969005401,0.7358409364778792,0.613588110403397,0.6833976833976834,matched n=989,outputs_dong_replication/site_stratified_5fold/fmri/predictions.csv
+SVM T1,site-stratified 5-fold,989,0.5672396359959555,0.5643336694292108,0.6107763814770184,0.5031847133757962,0.6254826254826255,matched n=989,outputs_dong_replication/site_stratified_5fold/t1/predictions.csv
+SVM fMRI+T1,site-stratified 5-fold,989,0.6643073811931244,0.6631622523342269,0.7413906171867956,0.6390658174097664,0.6872586872586872,matched n=989,outputs_dong_replication/site_stratified_5fold/fusion/predictions.csv
+Age/sex/motion,site-stratified 5-fold,989,0.5520728008088979,0.5432088139094509,0.5954389330185509,0.35668789808917195,0.7297297297297297,matched n=989,outputs_dong_replication/site_stratified_5fold/nuisance_baseline/predictions.csv
+Residual GCN fMRI,site-stratified 5-fold,989,0.6693629929221436,0.6663510644402364,0.7352466205969391,0.6029723991507431,0.7297297297297297,matched n=989,outputs_population_gcn_refit/site_stratified_5fold/fmri/predictions.csv
+Residual GCN fMRI+T1,site-stratified 5-fold,989,0.6814964610717897,0.6803420800236086,0.7483461623589012,0.6560509554140127,0.7046332046332047,matched n=989,outputs_population_gcn_refit/site_stratified_5fold/fusion/predictions.csv
+SVM fMRI,leave-one-site-out,989,0.6693629929221436,0.6678921870004673,0.7349187221798686,0.6369426751592356,0.6988416988416989,matched n=989,outputs_dong_replication/loso/fmri/predictions.csv
+SVM T1,leave-one-site-out,989,0.5581395348837209,0.5552611301018944,0.5864852568674226,0.49469214437367304,0.6158301158301158,matched n=989,outputs_dong_replication/loso/t1/predictions.csv
+SVM fMRI+T1,leave-one-site-out,989,0.6784630940343782,0.6781205682479567,0.7308937691103297,0.6709129511677282,0.6853281853281853,matched n=989,outputs_dong_replication/loso/fusion/predictions.csv
+Age/sex/motion,leave-one-site-out,989,0.5530839231547017,0.5436924640746297,0.575146119732107,0.346072186836518,0.7413127413127413,matched n=989,outputs_dong_replication/loso/nuisance_baseline/predictions.csv
+Residual GCN fMRI,leave-one-site-out,989,0.6855409504550051,0.684299404044627,0.7332423415225964,0.6581740976645435,0.7104247104247104,matched n=989,outputs_population_gcn_refit/loso/fmri/predictions.csv
+Residual GCN fMRI+T1,leave-one-site-out,989,0.6754297269969667,0.6724315307117854,0.7362303158481502,0.6093418259023354,0.7355212355212355,matched n=989,outputs_population_gcn_refit/loso/fusion/predictions.csv
+ICA/PCA + SVM,leave-one-site-out,470,0.6127659574468085,0.5959891255772382,0.6316475495307612,0.49489795918367346,0.6970802919708029,"ABIDE I ICA n=470, 8 sites",outputs_ica/nested_loso_pca_svm/predictions.csv
+MLP fMRI,legacy leave-one-site-out,996,0.6847389558232931,0.6836780866192631,0.7478991596638656,0.6596638655462185,0.7076923076923077,older cohort n=996; not matched to T1,predictions_dl_mlp_loso.csv
+MLP fMRI,legacy random 10-fold,996,0.6877510040160643,0.6870071105365223,0.7410997091144151,0.6701680672268907,0.7038461538461539,older cohort n=996; not site-held-out,predictions_dl_mlp_kfold.csv
+AAL SSAE (leakage-safe),site-stratified 5-fold,870,0.6609195402298851,0.6542253109231186,0.7049168124464957,0.5685785536159601,0.7398720682302772,AAL FD<=0.2 cohort; see results.json,outputs_aal/fd_le_0p2/ssae_nested/predictions.csv

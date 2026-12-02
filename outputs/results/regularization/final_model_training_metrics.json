@@ -1,0 +1,14 @@
+{
+  "dataset": "Final refit training set (resubstitution score)",
+  "n": 814,
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "tn": 418,
+  "fp": 0,
+  "fn": 0,
+  "tp": 396,
+  "model": "RFE-RBF-SVM fMRI",
+  "C": 1.0,
+  "features_selected": 4000,
+  "caution": "Apparent training score evaluated on the same 814 participants used to fit feature scaling, feature selection, and SVM. It is not an independent estimate of generalization."
+}

@@ -1,0 +1,21 @@
+{
+  "matched_cohort_n": 989,
+  "development_non_nyu_n": 814,
+  "nyu_test_n": 175,
+  "nyu_labels_used_for_training_or_selection": false,
+  "validation": [
+    "site-grouped 5-fold CV",
+    "leave-one-site-out CV",
+    "stratified participant-level 80:20 split"
+  ],
+  "autoencoder": {
+    "input": "CC200 fMRI connectivity edges after tanh transform",
+    "training_only_variance_selection": 2000,
+    "latent_dimensions": 64,
+    "architecture": "2000-256-64-256-2000 MLP autoencoder",
+    "early_stopping": "training-only random 10% reconstruction holdout"
+  },
+  "svm": "RBF SVM on AE latent features, C=1.0, class_weight=balanced",
+  "gcn": "Population GCN on AE latent features; site-similarity graph, train labels only; transductive node features/site graph",
+  "important_caveat": "Random participant split allows the same site in train and validation; use leave-one-site-out as the strict site-transfer estimate. These are new experiments and should not be mixed with the original selected RFE-SVM score without stating the different feature pipeline."
+}

@@ -1,0 +1,96 @@
+{
+  "development_n": 814,
+  "nyu_used": false,
+  "outer_cv": "Five-fold StratifiedGroupKFold, entire sites held out.",
+  "inner_cv": "Two-fold StratifiedGroupKFold within each outer training fold selects settings by mean AUC.",
+  "target": "Reduce training-validation gap while monitoring site validation; NYU excluded entirely.",
+  "svm_search": {
+    "fMRI RBF-SVM": [
+      {
+        "k": 250,
+        "C": 0.001
+      },
+      {
+        "k": 250,
+        "C": 0.01
+      },
+      {
+        "k": 250,
+        "C": 0.1
+      },
+      {
+        "k": 1000,
+        "C": 0.001
+      },
+      {
+        "k": 1000,
+        "C": 0.01
+      },
+      {
+        "k": 1000,
+        "C": 0.1
+      }
+    ],
+    "fMRI linear SVM": [
+      {
+        "k": 250,
+        "C": 1e-05
+      },
+      {
+        "k": 250,
+        "C": 0.0001
+      },
+      {
+        "k": 250,
+        "C": 0.001
+      },
+      {
+        "k": 1000,
+        "C": 1e-05
+      },
+      {
+        "k": 1000,
+        "C": 0.0001
+      },
+      {
+        "k": 1000,
+        "C": 0.001
+      }
+    ]
+  },
+  "gcn_configs": [
+    {
+      "kf": 500,
+      "kt": 100,
+      "hidden": 8,
+      "dropout": 0.75,
+      "weight_decay": 0.1,
+      "epochs": 5
+    },
+    {
+      "kf": 500,
+      "kt": 100,
+      "hidden": 16,
+      "dropout": 0.8,
+      "weight_decay": 0.2,
+      "epochs": 8
+    },
+    {
+      "kf": 1000,
+      "kt": 200,
+      "hidden": 8,
+      "dropout": 0.8,
+      "weight_decay": 0.2,
+      "epochs": 8
+    },
+    {
+      "kf": 1000,
+      "kt": 200,
+      "hidden": 16,
+      "dropout": 0.75,
+      "weight_decay": 0.1,
+      "epochs": 5
+    }
+  ],
+  "limitation": "Validation is outer-fold estimate; no independent final test evaluated in this run."
+}
