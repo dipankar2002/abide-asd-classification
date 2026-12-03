@@ -1,4 +1,5 @@
 import PredictionForm from "@/components/PredictionForm";
+import ServiceStatus from "@/components/ServiceStatus";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
           medical probability.
         </div>
 
+        <ServiceStatus />
         <PredictionForm />
       </section>
     </main>

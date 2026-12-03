@@ -38,3 +38,21 @@ export async function requestPrediction(
 
   return payload as PredictionResult;
 }
+
+export type ApiHealth = {
+  status: string;
+  model_file_present: boolean;
+  note: string;
+};
+
+export async function getApiHealth(): Promise<ApiHealth> {
+  const response = await fetch(`${apiBaseUrl}/health`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("The prediction API is unavailable.");
+  }
+
+  return response.json() as Promise<ApiHealth>;
+}
