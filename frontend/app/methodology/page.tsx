@@ -2,56 +2,66 @@ export const metadata = {
   title: "Methodology | ABIDE fMRI Research",
 };
 
-const steps = [
+const workflow = [
   {
     number: "01",
     title: "Processed fMRI input",
-    text: "The application accepts a preprocessed CC200 ROI time-series file. Each column represents one of 200 brain regions, and each row represents a scan time point.",
+    text: "The application accepts a processed CC200 ROI time-series file. Its 200 columns represent brain regions, and its rows represent scan time points.",
   },
   {
     number: "02",
     title: "Functional connectivity",
-    text: "The backend calculates correlations between pairs of brain regions. The lower triangle of the 200 × 200 correlation matrix produces 19,900 connectivity features.",
+    text: "The backend calculates correlations between pairs of regions. This converts the input into 19,900 functional-connectivity features.",
   },
   {
     number: "03",
     title: "Saved research model",
-    text: "The existing calibrated SVM model processes the connectivity features and returns an ASD-like or TD-like research estimate.",
+    text: "The existing calibrated SVM model evaluates those features and returns an ASD-like or TD-like research estimate.",
   },
   {
     number: "04",
-    title: "Interpret results carefully",
-    text: "The output is a model estimate based on this research dataset. It is not a diagnosis, a clinical decision, or an individual probability of ASD.",
+    title: "Careful interpretation",
+    text: "The result is a research-model estimate, not a clinical diagnosis, medical decision, or individual probability of ASD.",
   },
 ];
 
 export default function MethodologyPage() {
   return (
-    <main className="min-h-screen bg-slate-50">
-      <section className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-700">
-          Methodology
-        </p>
+    <main className="relative min-h-screen overflow-hidden bg-slate-50">
+      <div
+        aria-hidden="true"
+        className="absolute -left-32 top-20 h-96 w-96 rounded-full bg-sky-200/40 blur-3xl"
+      />
 
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-          From processed signals to a research-model estimate
-        </h1>
+      <section className="relative mx-auto max-w-5xl px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex rounded-full border border-sky-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-800 shadow-sm">
+            Methodology
+          </p>
 
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-          This interface uses the existing ABIDE research pipeline. It does not
-          perform raw MRI preprocessing and does not train a new model during
-          prediction.
-        </p>
+          <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+            From brain signals to a
+            <span className="block text-sky-700">research-model estimate.</span>
+          </h1>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {steps.map((step) => (
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+            The interface uses the project&apos;s existing preprocessing and
+            calibrated machine-learning workflow. It does not train a new
+            model when you upload a file.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          {workflow.map((step) => (
             <article
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/5"
               key={step.number}
             >
-              <p className="text-sm font-bold text-sky-700">{step.number}</p>
+              <span className="inline-flex rounded-xl bg-sky-100 px-3 py-2 text-sm font-bold text-sky-800">
+                {step.number}
+              </span>
 
-              <h2 className="mt-3 text-xl font-bold text-slate-900">
+              <h2 className="mt-5 text-xl font-bold text-slate-950">
                 {step.title}
               </h2>
 
@@ -59,6 +69,23 @@ export default function MethodologyPage() {
             </article>
           ))}
         </div>
+
+        <aside className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-slate-500">
+            Compatible input
+          </p>
+
+          <p className="mt-3 text-lg font-bold text-slate-950">
+            Processed CC200 ROI time-series only
+          </p>
+
+          <p className="mt-3 max-w-3xl leading-7 text-slate-600">
+            Use a <code>.1D</code>, <code>.txt</code>, or <code>.csv</code>{" "}
+            file with 200 ROI columns and at least 70 time points. Raw
+            <code> .nii</code> and <code> .nii.gz</code> MRI scans are not
+            accepted by this application.
+          </p>
+        </aside>
       </section>
     </main>
   );
