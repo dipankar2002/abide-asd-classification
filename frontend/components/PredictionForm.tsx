@@ -1,16 +1,52 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { DragEvent, FormEvent, useState } from "react";
 
 import { PredictionResult, requestPrediction } from "@/lib/api";
 
 const MAX_FILE_SIZE_BYTES = 20_000_000;
+const ALLOWED_SUFFIXES = [".1d", ".txt", ".csv"];
 
 export default function PredictionForm() {
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  function selectFile(candidate: File | null) {
+    setError("");
+    setResult(null);
+
+    if (!candidate) {
+      setFile(null);
+      return;
+    }
+
+    const isAllowed = ALLOWED_SUFFIXES.some((suffix) =>
+      candidate.name.toLowerCase().endsWith(suffix),
+    );
+
+    if (!isAllowed) {
+      setFile(null);
+      setError("Use a processed .1D, .txt, or .csv file.");
+      return;
+    }
+
+    if (candidate.size > MAX_FILE_SIZE_BYTES) {
+      setFile(null);
+      setError("The selected file is larger than the 20 MB upload limit.");
+      return;
+    }
+
+    setFile(candidate);
+  }
+
+  function handleDrop(event: DragEvent<HTMLLabelElement>) {
+    event.preventDefault();
+    setIsDragging(false);
+    selectFile(event.dataTransfer.files[0] ?? null);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -19,11 +55,6 @@ export default function PredictionForm() {
 
     if (!file) {
       setError("Select a processed .1D, .txt, or .csv file first.");
-      return;
-    }
-
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      setError("The selected file is larger than the 20 MB upload limit.");
       return;
     }
 
@@ -61,31 +92,47 @@ export default function PredictionForm() {
       </p>
 
       <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
-        <label className="block rounded-xl border-2 border-dashed border-sky-200 bg-sky-50 p-6 text-center">
+        <label
+          className={`block cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition ${
+            isDragging
+              ? "border-sky-600 bg-sky-100"
+              : "border-sky-200 bg-sky-50 hover:border-sky-400"
+          }`}
+          onDragEnter={(event) => {
+            event.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={handleDrop}
+        >
           <span className="block font-semibold text-slate-800">
-            Select a file
+            Drag and drop a file here
           </span>
 
           <span className="mt-1 block text-sm text-slate-600">
-            Accepted: .1D, .txt, or .csv · Maximum size: 20 MB
+            or click to select a .1D, .txt, or .csv file
+          </span>
+
+          <span className="mt-1 block text-sm text-slate-500">
+            Processed CC200 time-series only · Maximum size: 20 MB
           </span>
 
           <input
-            className="mx-auto mt-4 block max-w-full text-sm"
+            className="sr-only"
             type="file"
             accept=".1D,.txt,.csv,text/plain,text/csv"
-            onChange={(event) => {
-              setFile(event.target.files?.[0] ?? null);
-              setError("");
-              setResult(null);
-            }}
+            onChange={(event) => selectFile(event.target.files?.[0] ?? null)}
           />
         </label>
 
         {file ? (
-          <p className="text-sm text-slate-600">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
             Selected file: <strong>{file.name}</strong>
-          </p>
+          </div>
         ) : null}
 
         <button
