@@ -83,113 +83,163 @@ export default function PredictionForm() {
     : 0;
 
   return (
-    <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h2 className="text-2xl font-bold">Test a processed fMRI file</h2>
+    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+      <div className="border-b border-slate-100 bg-slate-50/80 px-6 py-5 sm:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+              Step 1 · Input
+            </p>
 
-      <p className="mt-3 max-w-2xl text-slate-600">
-        Upload a processed CC200 ROI time-series file. Rows must be time
-        points, and the file must contain 200 brain-region columns.
-      </p>
-
-      <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
-        <label
-          className={`block cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition ${
-            isDragging
-              ? "border-sky-600 bg-sky-100"
-              : "border-sky-200 bg-sky-50 hover:border-sky-400"
-          }`}
-          onDragEnter={(event) => {
-            event.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={handleDrop}
-        >
-          <span className="block font-semibold text-slate-800">
-            Drag and drop a file here
-          </span>
-
-          <span className="mt-1 block text-sm text-slate-600">
-            or click to select a .1D, .txt, or .csv file
-          </span>
-
-          <span className="mt-1 block text-sm text-slate-500">
-            Processed CC200 time-series only · Maximum size: 20 MB
-          </span>
-
-          <input
-            className="sr-only"
-            type="file"
-            accept=".1D,.txt,.csv,text/plain,text/csv"
-            onChange={(event) => selectFile(event.target.files?.[0] ?? null)}
-          />
-        </label>
-
-        {file ? (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-            Selected file: <strong>{file.name}</strong>
+            <h2 className="mt-2 text-2xl font-bold text-slate-950">
+              Upload a processed fMRI file
+            </h2>
           </div>
+
+          <span className="w-fit rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">
+            CC200 ROI time-series
+          </span>
+        </div>
+      </div>
+
+      <div className="p-6 sm:p-8">
+        <p className="max-w-2xl text-sm leading-6 text-slate-600">
+          Use a processed file with time points in rows and 200 CC200 brain
+          region columns. Raw MRI scans are not supported.
+        </p>
+
+        <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
+          <label
+            className={`block cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition sm:p-10 ${
+              isDragging
+                ? "border-sky-600 bg-sky-100"
+                : "border-slate-200 bg-slate-50 hover:border-sky-400 hover:bg-sky-50"
+            }`}
+            onDragEnter={(event) => {
+              event.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragOver={(event) => {
+              event.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+          >
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-xl text-sky-800">
+              ↑
+            </span>
+
+            <span className="mt-4 block text-base font-bold text-slate-900">
+              Drag and drop your file here
+            </span>
+
+            <span className="mt-2 block text-sm text-slate-600">
+              or click anywhere in this area to browse files
+            </span>
+
+            <span className="mt-4 block text-xs font-medium text-slate-500">
+              .1D, .txt, or .csv · 200 ROI columns · maximum 20 MB
+            </span>
+
+            <input
+              className="sr-only"
+              type="file"
+              accept=".1D,.txt,.csv,text/plain,text/csv"
+              onChange={(event) => selectFile(event.target.files?.[0] ?? null)}
+            />
+          </label>
+
+          {file ? (
+            <div className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">
+                  File ready
+                </p>
+
+                <p className="mt-1 break-all text-sm font-semibold text-slate-800">
+                  {file.name}
+                </p>
+              </div>
+
+              <button
+                className="w-fit text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950"
+                type="button"
+                onClick={() => selectFile(null)}
+              >
+                Remove
+              </button>
+            </div>
+          ) : null}
+
+          <button
+            className="flex w-full items-center justify-center rounded-xl bg-sky-700 px-5 py-4 font-bold text-white shadow-lg shadow-sky-700/20 transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none"
+            type="submit"
+            disabled={isLoading}
+          >
+            {isLoading
+              ? "Processing fMRI features..."
+              : "Generate research estimate"}
+          </button>
+        </form>
+
+        {error ? (
+          <p
+            className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800"
+            role="alert"
+          >
+            <strong>Unable to process this file.</strong> {error}
+          </p>
         ) : null}
 
-        <button
-          className="rounded-lg bg-sky-700 px-5 py-3 font-semibold text-white transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:bg-slate-400"
-          type="submit"
-          disabled={isLoading}
-        >
-          {isLoading ? "Processing file..." : "Estimate pattern"}
-        </button>
-      </form>
+        {result ? (
+          <section
+            className="mt-8 overflow-hidden rounded-2xl border border-emerald-200"
+            aria-live="polite"
+          >
+            <div className="bg-emerald-50 px-6 py-5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
+                Step 2 · Research estimate
+              </p>
 
-      {error ? (
-        <p
-          className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
+              <h3 className="mt-2 text-2xl font-bold text-slate-950">
+                The model leans toward: {result.prediction}
+              </h3>
+            </div>
 
-      {result ? (
-        <section
-          className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 p-6"
-          aria-live="polite"
-        >
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
-            Model estimate
-          </p>
+            <div className="space-y-6 bg-white p-6">
+              <ProbabilityBar
+                label="ASD-like pattern"
+                value={asdPercent}
+                colorClassName="bg-emerald-600"
+              />
 
-          <h3 className="mt-2 text-2xl font-bold text-slate-900">
-            The model leans toward: {result.prediction}
-          </h3>
+              <ProbabilityBar
+                label="Typical-development (TD)-like pattern"
+                value={tdPercent}
+                colorClassName="bg-sky-700"
+              />
 
-          <div className="mt-6 space-y-5">
-            <ProbabilityBar
-              label="ASD-like pattern"
-              value={asdPercent}
-              colorClassName="bg-emerald-600"
-            />
+              <div className="grid gap-3 border-t border-slate-100 pt-5 text-sm text-slate-600 sm:grid-cols-2">
+                <p>
+                  <strong className="text-slate-800">Input:</strong>{" "}
+                  {result.n_timepoints} time points
+                </p>
 
-            <ProbabilityBar
-              label="Typical-development (TD)-like pattern"
-              value={tdPercent}
-              colorClassName="bg-sky-700"
-            />
-          </div>
+                <p>
+                  <strong className="text-slate-800">Regions:</strong>{" "}
+                  {result.n_rois} CC200 ROIs
+                </p>
+              </div>
 
-          <p className="mt-6 text-sm leading-6 text-slate-700">
-            File: <strong>{result.filename}</strong> · {result.n_timepoints}{" "}
-            time points · {result.n_rois} brain regions
-          </p>
-
-          <p className="mt-4 text-sm leading-6 text-slate-700">
-            <strong>Important:</strong> {result.note}
-          </p>
-        </section>
-      ) : null}
+              <p className="text-sm leading-6 text-slate-600">
+                <strong className="text-slate-800">Important:</strong>{" "}
+                {result.note}
+              </p>
+            </div>
+          </section>
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -205,12 +255,14 @@ function ProbabilityBar({
 }) {
   return (
     <div>
-      <div className="flex items-center justify-between gap-4 text-sm font-semibold text-slate-800">
-        <span>{label}</span>
-        <span>{value.toFixed(1)}%</span>
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm font-semibold text-slate-800">{label}</span>
+        <span className="text-lg font-bold text-slate-950">
+          {value.toFixed(1)}%
+        </span>
       </div>
 
-      <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-200">
+      <div className="mt-3 h-3 overflow-hidden rounded-full bg-slate-200">
         <div
           className={`h-full rounded-full ${colorClassName}`}
           style={{ width: `${value}%` }}
