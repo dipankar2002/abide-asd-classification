@@ -1,62 +1,220 @@
 # ABIDE ASD/TD Classification Project
 
-This project builds and evaluates machine-learning models that distinguish ASD and typically developing (TD) participants using ABIDE resting-state fMRI connectivity, with an optional FreeSurfer T1 feature set. It also includes a local webpage for trying a compatible processed fMRI time series.
+A college research project that evaluates machine-learning models for distinguishing autism spectrum disorder (ASD) and typically developing (TD) participants using ABIDE resting-state fMRI connectivity, with optional FreeSurfer T1 structural features.
 
-**This is a college research prototype, not a medical device or diagnostic tool.** The GUI percentages are model estimates, not an individual's clinical probability.
+**This is an educational research prototype, not a medical device or diagnostic tool.** Model estimates do not diagnose ASD and do not represent an individual's clinical probability.
+
+## Web application architecture
+
+```text
+Next.js frontend (port 3000)
+        ↓
+FastAPI prediction API (port 8000)
+        ↓
+Saved calibrated SVM model
+```
+
+The web application accepts a compatible processed CC200 ROI time-series file, validates it, calculates functional-connectivity features, and returns an ASD-like or TD-like research estimate.
+
+## Repository structure
+
+```text
+abide_asd/
+├── api/                    # FastAPI prediction service and API tests
+├── codes/                  # Original research, training, and evaluation scripts
+├── data/                   # Local ABIDE data; excluded from Git
+├── docs/                   # Architecture documentation
+├── frontend/               # Next.js user interface
+├── models/                 # Local trained model files; excluded from Git
+├── outputs/                # Derived data and aggregate research outputs
+├── results/                # Project-level result material
+├── .github/workflows/      # GitHub Actions continuous integration
+├── .gitignore
+└── README.md
+```
 
 ## What is included
 
-- `codes/`: project scripts and dependency lists.
-- `data/`: phenotype table, one GUI sample, and the filtered 989-participant CC200 time-series cohort. ABIDE-derived files are excluded from Git by `.gitignore`.
-- `models/`: locally saved model artifacts. Model binaries are excluded from Git; obtain them through an approved file-sharing method or retrain them.
-- `outputs/data/`: processed fMRI and T1 feature datasets used by the current analyses. These files are excluded from Git.
-- `outputs/results/`: aggregate metrics, validation summaries, plots, and experiment reports. Participant-level prediction files are excluded from Git.
-- `outputs/mentor_figures/`: aggregate presentation figures.
+- `frontend/`: Next.js research interface with upload, drag-and-drop, methodology, and results pages.
+- `api/`: FastAPI service with `/health` and `/predict` endpoints.
+- `codes/`: original data-building, training, evaluation, and legacy GUI scripts.
+- `outputs/results/`: aggregate metrics, reports, and figures.
+- `.github/workflows/ci.yml`: GitHub Actions workflow for frontend lint/build and API tests.
+- `docs/architecture.md`: web-product architecture notes.
 
-## 1. Set up a new computer
+## What is intentionally excluded from Git
 
-Use Python 3.12 (or a compatible Python version supported by the pinned demo dependencies). From the project root:
+The repository `.gitignore` excludes:
+
+- ABIDE participant-level data and phenotype tables;
+- processed ROI time-series files;
+- derived `.npz` and `.npy` feature matrices;
+- trained `.joblib` and `.pt` model binaries;
+- participant-level prediction outputs;
+- local virtual environments, `.env` files, and Next.js build files.
+
+These files must remain local or be shared only through an approved method that complies with ABIDE data terms.
+
+# Run the modern local web application
+
+## Prerequisites
+
+- Node.js 20.9 or newer
+- Python 3.12
+- `uv` Python package manager
+- Local saved model file:
+
+```text
+models/demo_cc200_svm.joblib
+```
+
+- A compatible processed CC200 ROI time-series file for prediction
+
+## First-time setup
+
+From the project root:
 
 ```bash
-python3.12 -m venv .venv
+uv venv --python 3.12 .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+
+uv pip install --python .venv/bin/python -r api/requirements.txt
+
+cd frontend
+npm ci
+cp .env.example .env.local
+cd ..
 ```
 
-For the upload GUI only, install its pinned dependencies:
+The file `frontend/.env.local` should contain:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Do not commit `.env.local`.
+
+## Start the application
+
+Open two terminals.
+
+### Terminal 1: FastAPI backend
 
 ```bash
-python -m pip install -r codes/requirements_gui.txt
+cd ~/code/project/abide_asd
+source .venv/bin/activate
+uvicorn api.app.main:app --reload --reload-dir api --port 8000
 ```
 
-For the full analysis scripts, install the project dependencies:
+### Terminal 2: Next.js frontend
 
 ```bash
-python -m pip install -r codes/requirements.txt
+cd ~/code/project/abide_asd/frontend
+npm run dev
 ```
 
-The GCN scripts also need PyTorch. Choose the install command for your operating system and CPU/GPU on the [official PyTorch install page](https://pytorch.org/get-started/locally/).
+Open:
 
-## 2. Get the ABIDE data
+```text
+http://localhost:3000
+```
 
-The feature datasets in `outputs/data/` are not included in a Git clone. ABIDE access is available through the official [ABIDE I page](https://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html); registration with NITRC/INDI is required. The ABIDE terms specify non-commercial research use and request appropriate dataset and funding acknowledgements. See the [PCP download page](https://preprocessed-connectomes-project.org/abide/download.html) for the preprocessed derivatives used by this project.
+FastAPI interactive documentation is available at:
 
-Do not commit participant-level ABIDE files, phenotype records, ROI time series, processed feature matrices, or per-participant predictions. The repository `.gitignore` excludes these by default. Keep these files locally or share them through a method approved for your team and the data terms.
+```text
+http://localhost:8000/docs
+```
 
-### Build the resting-state fMRI feature dataset
+## Test the prediction workflow
 
-The downloader gets CPAC, filtered, no-global-signal-regression CC200 ROI time series and writes them under `data/timeseries/`. The matched 989 files currently used by the fMRI/T1 experiments are organized in `data/timeseries_cc200_989/`:
+Upload a processed CC200 ROI time-series file.
+
+Accepted file types:
+
+- `.1D`
+- `.txt`
+- `.csv`
+
+Input requirements:
+
+- time points in rows;
+- exactly 200 CC200 ROI columns;
+- at least 70 time points;
+- numeric values only;
+- maximum upload size: 20 MB.
+
+The application does not accept raw `.nii` or `.nii.gz` MRI scans.
+
+A local sample, when available, is:
+
+```text
+data/sample_timeseries/NYU_0050952_rois_cc200.1D
+```
+
+You can also test the API directly:
+
+```bash
+curl -X POST \
+  -F "file=@data/sample_timeseries/NYU_0050952_rois_cc200.1D" \
+  http://127.0.0.1:8000/predict
+```
+
+## Run checks
+
+### Frontend
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+### Backend tests
+
+```bash
+source .venv/bin/activate
+python -m pytest api/tests -q
+```
+
+## Continuous integration
+
+GitHub Actions runs automatically on pushes and pull requests.
+
+It checks:
+
+- Next.js linting;
+- Next.js production build;
+- FastAPI health endpoint tests;
+- API input-validation tests.
+
+# Research pipeline
+
+## ABIDE data
+
+The feature datasets are not included in a Git clone.
+
+ABIDE access is available through the [ABIDE I project page](https://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html). Registration with NITRC/INDI may be required. Follow the applicable ABIDE and PCP terms before downloading, using, or sharing data.
+
+Do not commit participant data, phenotype records, raw MRI files, ROI time-series, feature matrices, model binaries, or participant-level predictions.
+
+## Build fMRI connectivity features
+
+The downloader retrieves CPAC filtered, no-global-signal-regression CC200 ROI time-series data.
 
 ```bash
 python codes/download_pcp_timeseries.py
 python codes/build_fmri_dataset.py
 ```
 
-The feature dataset and QC table are written to `outputs/data/cc200_fmri/`. Downloading the full cohort takes time and disk space.
+The feature dataset is written under:
 
-### Build the T1 feature dataset
+```text
+outputs/data/cc200_fmri/
+```
 
-The T1 builder needs FreeSurfer statistics for the ABIDE subjects. Prepare a `SUBJECTS_DIR` containing each participant's FreeSurfer `stats` files, then run:
+## Build T1 features
+
+The T1 builder requires FreeSurfer statistics for each subject.
 
 ```bash
 python codes/build_t1_features.py \
@@ -65,88 +223,77 @@ python codes/build_t1_features.py \
   --out-dir outputs/data/cc200_t1
 ```
 
-The `dong_hbm` feature set produces the 1,417 regional T1 features used in the fMRI+T1 analyses. If your FreeSurfer directory is incomplete, the builder will report which subjects lack required files.
+The `dong_hbm` feature set produces the 1,417 regional T1 features used by multimodal experiments.
 
-### Optional: save a matched combined dataset
+## Train and evaluate models
 
-The model scripts match fMRI and T1 participants internally. To also write matched datasets for inspection:
-
-```bash
-python codes/build_multimodal_dataset.py \
-  --rest outputs/data/cc200_fmri/dataset.npz \
-  --t1 outputs/data/cc200_t1/dataset.npz \
-  --out-dir outputs/data/cc200_fusion
-```
-
-## 3. Run model training and evaluation
-
-Run commands from the project root. All generated result files go under `outputs/results/`.
-
-### Compare and tune the main model families
+Run these commands from the project root:
 
 ```bash
 python codes/tune_classifiers_site_cv.py
 python codes/tune_population_gcn_site_cv.py
-```
-
-These scripts perform nested, site-grouped validation on non-NYU participants and save aggregate summaries in `outputs/results/model_tuning/`.
-
-### Run the regularization comparison
-
-```bash
 python codes/regularize_final_models.py
-```
-
-This compares more strongly regularized SVM and population-GCN settings. It uses development-site validation to select settings; NYU is scored after selection. It also saves fitted artifacts in `models/`.
-
-### Run the overfitting-focused experiment
-
-```bash
 python codes/reduce_overfitting.py
 python codes/test_compact_models.py
 ```
 
-The first command compares compact settings using non-NYU site-grouped folds only. The second freezes settings based on non-NYU folds, fits on the non-NYU cohort, and scores the NYU set. NYU has appeared in earlier project analyses, so do not describe it as an untouched test across the project's full history.
+Outputs are written under:
 
-Results and protocol notes are saved under `outputs/results/overfit_reduction/`.
+```text
+outputs/results/
+```
 
-## 4. Train and open the local prediction webpage
+## Train the web-demo model
 
-The GUI requires both feature datasets to train its demo model. From the project root:
+The web API loads a saved calibrated SVM model from:
+
+```text
+models/demo_cc200_svm.joblib
+```
+
+To recreate that model, required feature datasets must be available locally:
 
 ```bash
 python codes/train_demo_model.py
+```
+
+# Reported reference results
+
+The reference fMRI RBF-SVM reported:
+
+| Metric | Value |
+|---|---:|
+| NYU holdout accuracy | 76.6% |
+| Balanced accuracy | 75.8% |
+| AUC | 0.815 |
+| Site-grouped development validation accuracy | approximately 63.7% |
+
+The NYU holdout contains 175 participants.
+
+Always report the evaluation setup with each metric. The NYU set was held out during the reported reference-model training, but it appears in other historical project analyses and should not be described as a completely untouched test set across the project's entire history.
+
+# Legacy Python GUI
+
+The original Python-served GUI remains available for comparison:
+
+```bash
 python codes/local_prediction_gui.py
 ```
 
-Open `http://127.0.0.1:8765` in a browser. The app accepts a preprocessed `.1D`, `.txt`, or `.csv` file with **200 CC200 ROI columns** and time points in rows. It does not process raw `.nii`/`.nii.gz` MRI scans or T1 images.
+Open:
 
-The bundled sample time series and saved demo model are excluded from Git. To use them after cloning, obtain them through an approved team-sharing method or train the demo model from the required datasets. The sample button in the webpage needs the sample `.1D` file in `data/sample_timeseries/`.
-
-## 5. Read the results
-
-- `outputs/results/primary_nyu_holdout/`: reference NYU holdout results and confusion-matrix counts.
-- `outputs/results/model_tuning/`: nested site-validation and model comparison summaries.
-- `outputs/results/regularization/`: regularization search results.
-- `outputs/results/site_generalization/` and `site_weighting/`: site-aware SVM experiments.
-- `outputs/results/overfit_reduction/`: compact-model validation and NYU results.
-- `outputs/results/gui_demo/`: GUI model evaluation summary.
-- `outputs/mentor_figures/`: aggregate figures suitable for a presentation.
-
-The primary reference fMRI RBF-SVM scored 76.6% accuracy on the 175-person NYU set, while its site-grouped validation accuracy was about 63.7%. The training–validation gap is the overfitting warning; the NYU score is a separate test result. The compact settings narrowed the gap but lowered validation and NYU accuracy. Report the evaluation setup with every score.
-
-## Uploading the source project to GitHub
-
-This folder is not currently initialized as a Git repository. The `.gitignore` is set up to keep ABIDE-derived participant files, model binaries, and per-participant predictions out of commits. Before pushing, initialize Git and inspect exactly what will be committed:
-
-```bash
-git init
-git add README.md .gitignore codes data models outputs
-git status --short
+```text
+http://127.0.0.1:8765
 ```
 
-If `git status` lists `phenotypic.csv`, `.1D`, `.npz`, `.joblib`, `.pt`, or participant prediction files, stop and adjust the ignore rules before committing. The source code and aggregate reports can be versioned; the excluded data and model files must be supplied separately under the applicable data terms. Decide and add a license for the project code before inviting reuse.
+The modern Next.js + FastAPI interface is the recommended local demonstration workflow.
 
-## Data citation and use
+# Data citation and use
 
-Please cite the ABIDE consortium and the exact ABIDE/PCP derivatives used in your analysis. A primary ABIDE I reference is Di Martino et al., “The Autism Brain Imaging Data Exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism,” *Molecular Psychiatry* 19, 659–667 (2014), [doi:10.1038/mp.2013.78](https://doi.org/10.1038/mp.2013.78). ABIDE's official agreement limits use to non-commercial research and asks users to specify the datasets analyzed and acknowledge funding. Follow those terms when sharing derived materials.
+Please cite the ABIDE consortium and the exact ABIDE/PCP derivatives used in the analysis.
+
+A primary ABIDE I reference is:
+
+> Di Martino et al. (2014). The Autism Brain Imaging Data Exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. *Molecular Psychiatry*, 19, 659–667. https://doi.org/10.1038/mp.2013.78
+
+Follow ABIDE and PCP data-use terms, including their non-commercial research restrictions and acknowledgement requirements.
