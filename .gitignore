@@ -27,3 +27,17 @@ __pycache__/
 # Per-participant prediction outputs
 /outputs/results/**/*predictions*.csv
 /outputs/results/**/*prediction*.csv
+
+# Next.js build files and environment variables
+/frontend/node_modules/
+/frontend/.next/
+/frontend/.env
+/frontend/.env.*
+!/frontend/.env.example
+
+# API environment variables
+/api/.env
+/api/.env.*
+!/api/.env.example
+
+.pytest_cache/
